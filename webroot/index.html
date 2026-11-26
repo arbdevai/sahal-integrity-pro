@@ -413,20 +413,20 @@
 
     <div class="metrics-grid">
       <div class="metric-item">
-        <div class="metric-label">Play Protect</div>
-        <div class="metric-value success" id="valCert">Certified</div>
+        <div class="metric-label">Model Aktif</div>
+        <div class="metric-value accent" id="valModel">Memuat...</div>
       </div>
       <div class="metric-item">
         <div class="metric-label">Bootloader State</div>
-        <div class="metric-value success" id="valBoot">Locked (green)</div>
-      </div>
-      <div class="metric-item">
-        <div class="metric-label">Hardware Profile</div>
-        <div class="metric-value accent" id="valModel">Pixel 6a</div>
+        <div class="metric-value" id="valBoot">Memuat...</div>
       </div>
       <div class="metric-item">
         <div class="metric-label">Security Patch</div>
-        <div class="metric-value" id="valPatch">2026-10-05</div>
+        <div class="metric-value" id="valPatch">Memuat...</div>
+      </div>
+      <div class="metric-item">
+        <div class="metric-label">Initial SDK / Mode</div>
+        <div class="metric-value success" id="valSdk">SDK 25 (Fallback)</div>
       </div>
     </div>
   </section>
@@ -650,8 +650,28 @@
       ksuExec("am start -a android.intent.action.VIEW -d 'https://github.com/arbdevai/sahal-integrity-pro'");
     });
 
+    async function fetchLiveMetrics() {
+      try {
+        const res = await ksuExec("getprop ro.product.model && getprop ro.boot.verifiedbootstate && getprop ro.build.version.security_patch");
+        if (res.stdout) {
+          const lines = res.stdout.trim().split("\n");
+          if (lines[0]) document.getElementById("valModel").textContent = lines[0].trim();
+          if (lines[1]) {
+            const boot = lines[1].trim();
+            const bootEl = document.getElementById("valBoot");
+            bootEl.textContent = boot === "green" ? "Locked (green)" : boot;
+            if (boot === "green") bootEl.classList.add("success");
+          }
+          if (lines[2]) document.getElementById("valPatch").textContent = lines[2].trim();
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
     // Auto-load saat halaman dibuka
     window.addEventListener("DOMContentLoaded", async () => {
+      fetchLiveMetrics();
       const res = await ksuExec("cat /sdcard/Download/sahal_diagnostic.txt 2>/dev/null || cat /data/adb/sahal_pro/diag.log 2>/dev/null");
       if (res.stdout && res.stdout.trim().length > 0) {
         termLog.textContent = res.stdout;

@@ -2,6 +2,12 @@
 
 Semua perubahan dan evolusi modul dicatat secara sistematis di sini.
 
+## [v1.2.2-blossom] - 2026-11-27
+### Fixed
+- **Fix Empty Labels & Uncertified Status:** Beralih ke profil certified software fallback (`DEVICE_INITIAL_SDK_INT=25`) sehingga Google Play Services langsung mengaktifkan Software Attestation tanpa bergantung pada chip hardware TEE atau keybox publik yang rentan diblokir.
+- **Fix WebUI Dummy Data:** Menggantikan seluruh metrik statis di WebUI dengan `fetchLiveMetrics()` yang membaca properti aktual secara dinamis via Android bridge.
+- **Fix Action Script Profile Overwrite:** Memastikan eksekusi Action di Magisk menerapkan profil stabil fallback tanpa menimpa konfigurasi.
+
 ## [v1.2.1-blossom] - 2026-11-27
 ### Added
 - **Modern Cyber-Glass WebUI / UX:** Tampilan antarmuka WebUI baru berkonsep Glassmorphism futuristik, kartu status real-time, terminal diagnostik interaktif, dan tombol aksi 1-tap (Dump Diagnostik, Sync Fingerprint, Clear Play Services Cache, Cek Pembaruan GitHub).

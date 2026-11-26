@@ -14,7 +14,7 @@ echo " "
 UPDATE_JSON="https://raw.githubusercontent.com/arbdevai/sahal-integrity-pro/main/update.json"
 echo " [1/4] Memeriksa pembaruan online dari GitHub..."
 ONLINE_VC=$(curl -k -s --connect-timeout 5 "$UPDATE_JSON" 2>/dev/null | grep -o '"versionCode"[[:space:]]*:[[:space:]]*[0-9]*' | grep -o '[0-9]*')
-CURRENT_VC=120
+CURRENT_VC=122
 
 if [ -n "$ONLINE_VC" ] && [ "$ONLINE_VC" -gt "$CURRENT_VC" ]; then
     echo "   [!] Versi baru ditemukan di GitHub (v$ONLINE_VC)!"
@@ -33,17 +33,32 @@ else
     echo "   [✓] Modul Anda sudah versi paling mutakhir (v$CURRENT_VC)."
 fi
 
-# 2. Perbarui Fingerprint Resmi
-echo " [2/4] Menyinkronkan profil fingerprint Google..."
-if [ -x "$ASFETCH" ]; then
-    "$ASFETCH" autopif >/dev/null 2>&1
-    if [ $? -eq 0 ]; then
-        echo "   [✓] Fingerprint resmi berhasil disinkronkan!"
-    else
-        echo "   [i] Memakai profil stabil Pixel 6a Release."
-    fi
-else
-    echo "   [i] Memakai profil stabil Pixel 6a Release."
+# 2. Terapkan Profil Bersertifikasi (Software Fallback SDK 25)
+echo " [2/4] Menerapkan profil bersertifikasi resmi Google..."
+PIF_FILE="$MODDIR/pif.prop"
+if [ -f "$PIF_FILE" ]; then
+    while IFS='=' read -r key val || [ -n "$key" ]; do
+        case "$key" in
+            \#*|"") continue ;;
+        esac
+        key=$(printf '%s' "$key" | tr -d ' \t\r\n')
+        val=$(printf '%s' "$val" | tr -d '\r\n')
+        case "$key" in
+            MANUFACTURER) "$RESETPROP" ro.product.manufacturer "$val" ;;
+            BRAND)        "$RESETPROP" ro.product.brand "$val" ;;
+            MODEL)        "$RESETPROP" ro.product.model "$val" ;;
+            PRODUCT)      "$RESETPROP" ro.product.name "$val" ;;
+            DEVICE)       "$RESETPROP" ro.product.device "$val" ;;
+            RELEASE)      "$RESETPROP" ro.build.version.release "$val" ;;
+            ID)           "$RESETPROP" ro.build.id "$val" ;;
+            INCREMENTAL)  "$RESETPROP" ro.build.version.incremental "$val" ;;
+            TYPE)         "$RESETPROP" ro.build.type "$val" ;;
+            TAGS)         "$RESETPROP" ro.build.tags "$val" ;;
+            SECURITY_PATCH) "$RESETPROP" ro.build.version.security_patch "$val" ;;
+            FINGERPRINT)  "$RESETPROP" ro.build.fingerprint "$val" ;;
+        esac
+    done < "$PIF_FILE"
+    echo "   [✓] Profil $(getprop ro.product.model) berhasil diterapkan ke sistem!"
 fi
 
 # 3. Reset Status Bootloader
