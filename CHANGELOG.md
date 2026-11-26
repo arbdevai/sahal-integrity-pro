@@ -1,0 +1,29 @@
+# Changelog - Sahal Integrity Pro 🚀
+
+Semua perubahan dan evolusi modul dicatat secara sistematis di sini.
+
+## [v1.2.0-blossom] - 2026-11-27
+### Added
+- **Dynamic Path Virtualization (Anti-Hardcode):** Skrip `post-fs-data.sh` dan `customize.sh` kini memiliki *Dynamic Symlink Resolver*. Modul dapat dipasang di perangkat mana saja dengan nama folder apa saja tanpa merusak path biner native C/C++ Zygisk.
+- **Android System Notification Dialog:** Mengintegrasikan notifikasi visual status bar (`cmd notification post`) sehingga pengguna langsung mengetahui secara transparan jika modul sukses atau terjadi error di layar HP.
+- **Enhanced Pre-Flight Self-Check:** Pengecekan otomatis berkas vital (`arm64-v8a.so`, `pif.prop`, `classes.dex`, dan `target.txt`) sebelum Zygote dieksekusi.
+
+### Fixed
+- **Fix Hardcoded Path Zygisk:** Memperbaiki bug biner precompiled `arm64-v8a.so` yang mencari `/data/adb/modules/playintegrityfix/pif.prop` dengan mekanisme aliasing otomatis.
+- **Fix Missing Zygisk Library:** Memasukkan pustaka native `arm64-v8a.so` berukuran 293 KB ke dalam paket zip instalasi.
+- **Fix GMS Spoof Fallback:** Mencegah Google Play Services membaca identitas asli bawaan ROM (`Redmi/angelica`).
+
+---
+
+## [v1.1.0-blossom] - 2026-11-27
+### Added
+- **Built-in Clean Diagnostic Engine (`diag.sh`):** Laporan 1-file otomatis di `/sdcard/Download/sahal_diagnostic.txt` yang menyaring data vital tanpa sampah logcat.
+- **Magisk Action Trigger Integration:** Tombol Action di Magisk kini sekaligus menjalankan pembaruan fingerprint dan eksekusi diagnostik bersih.
+
+---
+
+## [v1.0.0-blossom] - 2026-11-26
+### Initial Release
+- Rilis perdana modul all-in-one khusus Redmi 9C (Helio G35 / MT6765G - Android 14 Blossom).
+- Menyatukan fungsionalitas Play Integrity Fix dan TEE KeyStore redirection.
+- Menghapus background loop `aswatcher` untuk menghemat RAM dan menjaga CPU 0% lag di prosesor hemat daya.

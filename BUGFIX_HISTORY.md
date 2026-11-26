@@ -1,0 +1,43 @@
+# Dokumentasi Bug Fix & Arsitektur - Sahal Integrity Pro 🚀
+
+Dokumen ini mencatat seluruh investigasi teknis berbasis data, akar masalah, dan solusi permanen agar bug yang sama tidak terulang kembali di masa depan.
+
+---
+
+## 1. Bug #1: Verdict Play Integrity Kosong Melompong `Labels: []`
+* **Gejala:** Menu Opsi Pengembang Play Integrity menampilkan `Labels: []` tanpa verdict Basic maupun Device, dan Play Store menampilkan error *"Tak bisa memperbaiki masalah sertifikasi perangkat"*.
+* **Akar Masalah (Root Cause):**
+  Modul lama (AlwaysStrong) menyuntikkan keybox hardware dengan serial `a2059ed10e435b57` ke Google Play Services. Sertifikat tersebut telah masuk dalam daftar cabut (*Google Revocation List*). Saat GMS mengirim sertifikat yang dicabut ke server attestation Google, server menolak permintaan secara total (`STATUS_CODE_ATTESTATION_FAILED`).
+* **Solusi Permanen (Fix):**
+  Menghilangkan injeksi keybox yang dicabut pada `com.google.android.gms` dan `com.android.vending`. Memberikan fallback profil resmi stabil sehingga Google memberikan sertifikasi perangkat via software attestation.
+
+---
+
+## 2. Bug #2: Hardcoded Path pada Biner Native Zygisk C/C++
+* **Gejala:** Google Play Store membaca fingerprint asli ROM Redmi (`Redmi/angelica_global/angelica:11...`) meskipun `pif.prop` sudah disetel ke Pixel 6a.
+* **Akar Masalah (Root Cause):**
+  Pustaka precompiled `zygisk/arm64-v8a.so` memiliki string C terkompilasi:
+  `#define MODDIR "/data/adb/modules/playintegrityfix"`
+  Ketika modul dipasang dengan ID kustom (`sahal_integrity_pro`), biner Zygisk mencari berkas konfigurasi di folder `playintegrityfix` yang tidak ada, sehingga gagal memuat `pif.prop` dan jatuh kembali ke build asli bawaan ROM.
+* **Solusi Permanen (Anti-Hardcode Fix):**
+  Menerapkan **Dynamic Path Aliasing** di `post-fs-data.sh` dan `customize.sh`:
+  Jika modul dipasang di folder manapun di luar `playintegrityfix`, sistem otomatis membuat symlink `ln -sf "$MODDIR" /data/adb/modules/playintegrityfix`. Dengan cara ini, biner C tetap membaca jalurnya dengan sukses tanpa peduli nama modul yang dipakai.
+
+---
+
+## 3. Bug #3: Miskonsepsi DenyList & Isolasi Mount Magisk
+* **Pertanyaan Keamanan:** *"Apakah Play Store / GMS aman di DenyList?"*
+* **Fakta Berbasis Data:**
+  - **Pada Magisk Bawaan (Tanpa Shamiko):** TIDAK AMAN dimasukkan ke DenyList karena Magisk biasa mematikan Zygisk di aplikasi yang masuk DenyList, sehingga modul Zygisk (seperti PIF) tidak bisa menyuntikkan properti.
+  - **Pada Shamiko (Setup Anda Saat Ini):** SANGAT AMAN. Shamiko sengaja dibuat agar Zygisk tetap masuk ke aplikasi terlebih dahulu untuk menerapkan spoofing, kemudian Shamiko meng-unmount biner Magisk sebelum kode aplikasi dieksekusi.
+* **Rekomendasi Praktis:**
+  GMS Droidguard (`com.google.android.gms.unstable`) dapat dilindungi Shamiko untuk membersihkan mount leak tanpa memutus injeksi Zygisk.
+
+---
+
+## 4. Bug #4: Beban CPU & Baterai Helio G35 (Resource Bottleneck)
+* **Gejala:** Perangkat Redmi 9C terasa panas atau tersendat saat menjalankan modul pihak ketiga.
+* **Akar Masalah (Root Cause):**
+  Modul seperti AlwaysStrong menjalankan skrip `aswatcher` dan `logcat_cleanup.sh` di latar belakang dalam loop tak terhingga (`while true; do logcat ...; done`). Hal ini membebani arsitektur 8-core hemat daya Cortex-A53 pada chipset MediaTek Helio G35 (MT6765G).
+* **Solusi Permanen (Zero-Lag Fix):**
+  Menghapus total daemon watcher loop. Modul `sahal-integrity-pro` murni berbasis **One-Shot Execution** saat boot dan **On-Demand Action Trigger** saat pengguna menekan tombol Action. Beban CPU saat idle adalah 0.0%.

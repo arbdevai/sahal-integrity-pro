@@ -1,0 +1,13 @@
+com.android.vending
+com.google.android.gms
+com.google.android.gsf
+com.reveny.nativecheck
+com.shopee.id
+com.shopeepay.id
+com.icon.pln123
+bin.mt.plus
+com.arbdev.devbox
+io.github.vvb2060.magisk
+flar2.devcheck
+io.github.qwq233.keyattestation
+io.github.vvb2060.keyattestation
