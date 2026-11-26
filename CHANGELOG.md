@@ -2,6 +2,11 @@
 
 Semua perubahan dan evolusi modul dicatat secara sistematis di sini.
 
+## [v1.2.1-blossom] - 2026-11-27
+### Added
+- **Modern Cyber-Glass WebUI / UX:** Tampilan antarmuka WebUI baru berkonsep Glassmorphism futuristik, kartu status real-time, terminal diagnostik interaktif, dan tombol aksi 1-tap (Dump Diagnostik, Sync Fingerprint, Clear Play Services Cache, Cek Pembaruan GitHub).
+- **Auto-Sync Live Module Files:** Sinkronisasi langsung WebUI ke path modul aktif `/data/adb/modules/playintegrityfix/webroot/`.
+
 ## [v1.2.0-blossom] - 2026-11-27
 ### Added
 - **Dynamic Path Virtualization (Anti-Hardcode):** Skrip `post-fs-data.sh` dan `customize.sh` kini memiliki *Dynamic Symlink Resolver*. Modul dapat dipasang di perangkat mana saja dengan nama folder apa saja tanpa merusak path biner native C/C++ Zygisk.
