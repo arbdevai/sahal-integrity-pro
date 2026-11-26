@@ -3,23 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <title>Sahal Integrity Pro 🚀</title>
+  <title>Sahal Integrity Pro</title>
   <style>
     :root {
-      --bg: #090d16;
-      --card-bg: rgba(16, 24, 40, 0.75);
-      --card-border: rgba(255, 255, 255, 0.08);
-      --card-hover: rgba(255, 255, 255, 0.12);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --primary: #6366f1;
-      --primary-glow: rgba(99, 102, 241, 0.35);
-      --accent: #06b6d4;
-      --success: #10b981;
-      --success-glow: rgba(16, 185, 129, 0.3);
-      --warning: #f59e0b;
-      --danger: #ef4444;
-      --radius: 18px;
+      /* Material 3 True Neutral Palette (Zero Blue Tint) */
+      --bg: #121212;
+      --surface: #1e1e1e;
+      --surface-variant: #262626;
+      --surface-interactive: #2d2d2d;
+      --border: #333333;
+      --border-subtle: #292929;
+      
+      /* Typography */
+      --text-primary: #ededed;
+      --text-secondary: #9e9e9e;
+      --text-tertiary: #6b6b6b;
+      
+      /* Functional Accents */
+      --accent: #8ab4f8;
+      --accent-subtle: rgba(138, 180, 248, 0.12);
+      --success: #81c995;
+      --success-subtle: rgba(129, 201, 149, 0.12);
+      --warning: #fdd663;
+      --error: #f28b82;
+      
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
 
     * {
@@ -27,25 +37,43 @@
       margin: 0;
       padding: 0;
       -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans", Inter, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top right, #1e1b4b 0%, var(--bg) 60%);
-      color: var(--text-main);
+      background-color: var(--bg);
+      color: var(--text-primary);
       padding: max(20px, env(safe-area-inset-top)) 16px max(32px, env(safe-area-inset-bottom));
       min-height: 100vh;
-      max-width: 540px;
+      max-width: 520px;
       margin: 0 auto;
+      line-height: 1.5;
     }
+
+    /* SVG Icon Base */
+    .icon {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      stroke-width: 2;
+      stroke: currentColor;
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    .icon-sm { width: 14px; height: 14px; }
+    .icon-md { width: 18px; height: 18px; }
+    .icon-lg { width: 22px; height: 22px; }
 
     /* Header */
     .header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 24px;
-      padding-top: 8px;
+      margin-bottom: 20px;
+      padding-top: 4px;
     }
 
     .brand {
@@ -53,268 +81,298 @@
       flex-direction: column;
     }
 
-    .brand-title {
-      font-size: 24px;
-      font-weight: 800;
-      background: linear-gradient(135deg, #fff 30%, #a5b4fc 70%, #38bdf8 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: -0.02em;
+    .brand-title-wrap {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-variant);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
     }
 
     .brand-sub {
-      font-size: 13px;
-      color: var(--text-muted);
-      margin-top: 4px;
-      font-weight: 500;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    .badge-ver {
-      background: rgba(99, 102, 241, 0.18);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      color: #c7d2fe;
+    .badge-version {
+      background-color: var(--surface-variant);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
       font-size: 11px;
-      font-weight: 700;
+      font-weight: 600;
       padding: 4px 10px;
-      border-radius: 999px;
-      letter-spacing: 0.03em;
+      border-radius: var(--radius-sm);
+      letter-spacing: 0.02em;
     }
 
-    /* Live Status Bar Card */
-    .hero-card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      backdrop-filter: blur(20px);
-      border-radius: var(--radius);
-      padding: 20px;
-      margin-bottom: 20px;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero-card::before {
-      content: "";
-      position: absolute;
-      top: -50px;
-      right: -50px;
-      width: 120px;
-      height: 120px;
-      background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-      border-radius: 50%;
-      pointer-events: none;
+    /* Surface Card */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 16px;
     }
 
     .status-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .status-indicator {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 600;
     }
 
-    .dot-live {
-      width: 10px;
-      height: 10px;
-      background: var(--success);
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: var(--success);
       border-radius: 50%;
-      box-shadow: 0 0 12px var(--success);
-      animation: pulse 2s infinite;
     }
 
-    @keyframes pulse {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-      70% { transform: scale(1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    .status-tag {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      font-family: ui-monospace, Menlo, Consolas, monospace;
     }
 
+    /* Grid Metrics */
     .metrics-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
-    .metric-box {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.05);
-      border-radius: 12px;
-      padding: 12px;
+    .metric-item {
+      background-color: var(--surface-variant);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
     }
 
     .metric-label {
       font-size: 11px;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      margin-bottom: 4px;
+      color: var(--text-secondary);
+      font-weight: 500;
+      margin-bottom: 2px;
     }
 
-    .metric-val {
+    .metric-value {
       font-size: 13px;
-      font-weight: 700;
-      color: #e2e8f0;
+      font-weight: 600;
+      color: var(--text-primary);
       word-break: break-all;
     }
 
-    .metric-val.green { color: var(--success); }
-    .metric-val.cyan { color: var(--accent); }
+    .metric-value.accent { color: var(--accent); }
+    .metric-value.success { color: var(--success); }
 
-    /* Action Buttons Grid */
-    .section-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-muted);
+    /* Section Header */
+    .section-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin: 24px 0 12px;
+      letter-spacing: 0.05em;
+      margin: 20px 0 10px;
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
+    /* Actions Grid */
     .actions-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
-    .action-btn {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: var(--radius);
-      padding: 16px 14px;
+    .action-button {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       gap: 8px;
-      color: var(--text-main);
+      color: var(--text-primary);
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-      position: relative;
-      overflow: hidden;
       text-align: left;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .action-btn:active {
-      transform: scale(0.97);
-      background: var(--card-hover);
+    .action-button:active {
+      background-color: var(--surface-interactive);
+      border-color: var(--text-secondary);
     }
 
-    .btn-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+    .btn-icon-wrapper {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
+      background-color: var(--surface-variant);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-primary);
     }
 
-    .btn-primary .btn-icon { background: rgba(99, 102, 241, 0.15); color: #818cf8; }
-    .btn-cyan .btn-icon { background: rgba(6, 182, 212, 0.15); color: #22d3ee; }
-    .btn-green .btn-icon { background: rgba(16, 185, 129, 0.15); color: #34d399; }
-    .btn-purple .btn-icon { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
+    .action-button:hover .btn-icon-wrapper {
+      color: var(--accent);
+    }
 
-    .btn-text {
+    .btn-title {
       font-size: 13px;
-      font-weight: 700;
-      color: var(--text-main);
+      font-weight: 600;
     }
 
-    .btn-desc {
+    .btn-subtitle {
       font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.3;
+      color: var(--text-secondary);
+      line-height: 1.35;
     }
 
-    /* Terminal Diagnostic Viewer Modal */
-    .terminal-box {
-      background: #070a12;
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: var(--radius);
-      padding: 16px;
-      margin-top: 16px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      font-size: 11.5px;
-      line-height: 1.6;
-      max-height: 360px;
-      overflow-y: auto;
-      color: #cbd5e1;
-      white-space: pre-wrap;
-      word-break: break-all;
+    /* Terminal / Log Viewer */
+    .terminal-container {
+      background-color: #0d0d0d;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 14px;
+      margin-top: 14px;
     }
 
     .terminal-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .term-title {
+    .terminal-title {
       font-size: 12px;
-      font-weight: 700;
-      color: #94a3b8;
-    }
-
-    .btn-sm {
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #f1f5f9;
-      font-size: 11px;
       font-weight: 600;
-      padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    .btn-sm:active { background: rgba(255, 255, 255, 0.16); }
+    .btn-action-sm {
+      background-color: var(--surface-variant);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 8px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-action-sm:active {
+      background-color: var(--surface-interactive);
+    }
+
+    .terminal-body {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
+      line-height: 1.6;
+      color: #cfcfcf;
+      max-height: 320px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Skeleton Shimmer Loading Effect */
+    .skeleton-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 4px 0;
+    }
+
+    .skeleton-line {
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #1e1e1e 25%, #2a2a2a 50%, #1e1e1e 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.5s infinite;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
 
     /* Footer */
     .footer {
-      margin-top: 36px;
+      margin-top: 32px;
       text-align: center;
-      font-size: 12px;
-      color: #64748b;
-      padding-bottom: 20px;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      padding-bottom: 16px;
     }
 
     .footer a {
-      color: #818cf8;
+      color: var(--accent);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 500;
     }
 
-    /* Toast */
+    /* Toast Notification */
     #toast {
       position: fixed;
-      bottom: max(24px, env(safe-area-inset-bottom));
+      bottom: max(20px, env(safe-area-inset-bottom));
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: rgba(15, 23, 42, 0.95);
-      border: 1px solid rgba(99, 102, 241, 0.4);
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 999px;
+      transform: translateX(-50%) translateY(80px);
+      background-color: var(--surface-variant);
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
       font-size: 12px;
-      font-weight: 600;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+      transition: transform 0.2s ease, opacity 0.2s ease;
       opacity: 0;
       z-index: 9999;
       pointer-events: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     #toast.show {
@@ -328,93 +386,167 @@
   <!-- Header -->
   <header class="header">
     <div class="brand">
-      <div class="brand-title">
-        <span>🚀 Sahal Integrity Pro</span>
+      <div class="brand-title-wrap">
+        <div class="brand-logo" aria-hidden="true">
+          <!-- Shield Check Icon -->
+          <svg class="icon icon-md" viewBox="0 0 24 24">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+            <path d="m9 12 2 2 4-4"/>
+          </svg>
+        </div>
+        <h1 class="brand-title">Sahal Integrity Pro</h1>
       </div>
-      <div class="brand-sub">Redmi 9C • Blossom MT6765G • Android 14</div>
+      <div class="brand-sub">Redmi 9C &bull; MT6765G Blossom &bull; Android 14</div>
     </div>
-    <div class="badge-ver">v1.2.0</div>
+    <div class="badge-version">v1.2.1</div>
   </header>
 
-  <!-- Live Status Hero Card -->
-  <div class="hero-card">
+  <!-- Live Status Card -->
+  <section class="card">
     <div class="status-row">
       <div class="status-indicator">
-        <div class="dot-live"></div>
-        <span id="txtState">Engine Berjalan Aktif</span>
+        <div class="status-dot"></div>
+        <span id="txtState">Engine Aktif</span>
       </div>
-      <span style="font-size: 12px; color: var(--text-muted);" id="txtTime">Booted</span>
+      <span class="status-tag" id="txtTime">Standby</span>
     </div>
 
     <div class="metrics-grid">
-      <div class="metric-box">
+      <div class="metric-item">
         <div class="metric-label">Play Protect</div>
-        <div class="metric-val green" id="valCert">Certified [✓]</div>
+        <div class="metric-value success" id="valCert">Certified</div>
       </div>
-      <div class="metric-box">
+      <div class="metric-item">
         <div class="metric-label">Bootloader State</div>
-        <div class="metric-val green" id="valBoot">green (locked)</div>
+        <div class="metric-value success" id="valBoot">Locked (green)</div>
       </div>
-      <div class="metric-box">
-        <div class="metric-label">Profile Spoofed</div>
-        <div class="metric-val cyan" id="valModel">Pixel 6a Release</div>
+      <div class="metric-item">
+        <div class="metric-label">Hardware Profile</div>
+        <div class="metric-value accent" id="valModel">Pixel 6a</div>
       </div>
-      <div class="metric-box">
+      <div class="metric-item">
         <div class="metric-label">Security Patch</div>
-        <div class="metric-val" id="valPatch">2026-10-05</div>
+        <div class="metric-value" id="valPatch">2026-10-05</div>
       </div>
     </div>
+  </section>
+
+  <!-- Control Actions -->
+  <div class="section-label">
+    <!-- Sliders / Settings Icon -->
+    <svg class="icon icon-sm" viewBox="0 0 24 24">
+      <path d="M4 21v-7"/>
+      <path d="M4 10V3"/>
+      <path d="M12 21v-9"/>
+      <path d="M12 8V3"/>
+      <path d="M20 21v-5"/>
+      <path d="M20 12V3"/>
+      <path d="M1 14h6"/>
+      <path d="M9 8h6"/>
+      <path d="M17 16h6"/>
+    </svg>
+    Tindakan Cepat
   </div>
 
-  <!-- Quick Actions Control Center -->
-  <div class="section-title">⚡ Control Center (1-Tap Action)</div>
   <div class="actions-grid">
-    <button class="action-btn btn-primary" id="btnDiag">
-      <div class="btn-icon">📋</div>
-      <div class="btn-text">Dump Diagnostik</div>
-      <div class="btn-desc">Cek status mount Shamiko & Play Integrity bebas sampah</div>
+    <button class="action-button" id="btnDiag">
+      <div class="btn-icon-wrapper">
+        <!-- Terminal / File Text Icon -->
+        <svg class="icon icon-md" viewBox="0 0 24 24">
+          <polyline points="4 17 10 11 4 5"/>
+          <line x1="12" y1="19" x2="20" y2="19"/>
+        </svg>
+      </div>
+      <div class="btn-title">Dump Diagnostik</div>
+      <div class="btn-subtitle">Periksa status mount Shamiko & verifikasi Zygisk bersih</div>
     </button>
 
-    <button class="action-btn btn-cyan" id="btnSync">
-      <div class="btn-icon">🔄</div>
-      <div class="btn-text">Sync Fingerprint</div>
-      <div class="btn-desc">Terapkan profil resmi Google & restart GMS otomatis</div>
+    <button class="action-button" id="btnSync">
+      <div class="btn-icon-wrapper">
+        <!-- Refresh Icon -->
+        <svg class="icon icon-md" viewBox="0 0 24 24">
+          <path d="M21 2v6h-6"/>
+          <path d="M3 12a9 9 0 0 1 15-6.7L21 8"/>
+          <path d="M3 22v-6h6"/>
+          <path d="M21 12a9 9 0 0 1-15 6.7L3 16"/>
+        </svg>
+      </div>
+      <div class="btn-title">Sinkronisasi Profil</div>
+      <div class="btn-subtitle">Perbarui fingerprint profil dan muat ulang daemon GMS</div>
     </button>
 
-    <button class="action-btn btn-green" id="btnClearCache">
-      <div class="btn-icon">🧹</div>
-      <div class="btn-text">Bersihkan Cache</div>
-      <div class="btn-desc">Hapus cache Droidguard Play Services & Play Store</div>
+    <button class="action-button" id="btnClearCache">
+      <div class="btn-icon-wrapper">
+        <!-- Trash / Clean Icon -->
+        <svg class="icon icon-md" viewBox="0 0 24 24">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+        </svg>
+      </div>
+      <div class="btn-title">Hapus Cache GMS</div>
+      <div class="btn-subtitle">Kosongkan cache DroidGuard dan Google Play Store</div>
     </button>
 
-    <button class="action-btn btn-purple" id="btnUpdate">
-      <div class="btn-icon">🌐</div>
-      <div class="btn-text">Cek Update</div>
-      <div class="btn-desc">Periksa rilis GitHub arbdevai/sahal-integrity-pro</div>
+    <button class="action-button" id="btnUpdate">
+      <div class="btn-icon-wrapper">
+        <!-- Download Cloud Icon -->
+        <svg class="icon icon-md" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </div>
+      <div class="btn-title">Periksa Pembaruan</div>
+      <div class="btn-subtitle">Cek rilis terbaru repositori arbdevai/sahal-integrity-pro</div>
     </button>
   </div>
 
-  <!-- Terminal Diagnostic Viewer -->
-  <div class="section-title" style="margin-top: 28px;">📊 Terminal Laporan Diagnostik</div>
-  <div class="terminal-box">
+  <!-- Terminal Log Section -->
+  <div class="section-label" style="margin-top: 24px;">
+    <!-- Activity / Log Icon -->
+    <svg class="icon icon-sm" viewBox="0 0 24 24">
+      <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+    </svg>
+    Konsol Diagnostik
+  </div>
+
+  <div class="terminal-container">
     <div class="terminal-header">
-      <span class="term-title">Output Diagnostik Real-Time</span>
-      <button class="btn-sm" id="btnCopyReport">Salin Laporan</button>
+      <div class="terminal-title">
+        <svg class="icon icon-sm" viewBox="0 0 24 24">
+          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+          <line x1="8" y1="21" x2="16" y2="21"/>
+          <line x1="12" y1="17" x2="12" y2="21"/>
+        </svg>
+        Status Sistem
+      </div>
+      <button class="btn-action-sm" id="btnCopyReport">
+        <!-- Copy Icon -->
+        <svg class="icon icon-sm" viewBox="0 0 24 24">
+          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+        </svg>
+        Salin Teks
+      </button>
     </div>
-    <div id="termLog">Menghubungkan ke bridge sistem... Tekan "Dump Diagnostik" untuk memuat laporan live.</div>
+    <div class="terminal-body" id="termLog">Tekan tombol "Dump Diagnostik" untuk mengambil rekaman sistem saat ini.</div>
   </div>
 
   <!-- Footer -->
   <footer class="footer">
-    Dikembangkan dengan bangga oleh <strong>Sahal</strong> & <strong>Antigravity</strong><br>
-    Repositori GitHub: <a href="javascript:void(0)" id="linkGh">arbdevai/sahal-integrity-pro</a>
+    Dikembangkan oleh <strong>Sahal</strong> & <strong>Antigravity</strong><br>
+    Repositori: <a href="javascript:void(0)" id="linkGh">arbdevai/sahal-integrity-pro</a>
   </footer>
 
   <!-- Toast Element -->
-  <div id="toast">Pesan berhasil dieksekusi!</div>
+  <div id="toast">
+    <svg class="icon icon-sm" viewBox="0 0 24 24">
+      <polyline points="20 6 9 17 4 12"/>
+    </svg>
+    <span id="toastMsg">Proses selesai.</span>
+  </div>
 
   <script>
-    // KSU / Magisk WebUI Exec Bridge
     function ksuExec(cmd) {
       return new Promise((resolve) => {
         if (typeof ksu === "undefined" || !ksu.exec) {
@@ -437,59 +569,71 @@
 
     function showToast(msg) {
       const t = document.getElementById("toast");
-      t.textContent = msg;
+      const m = document.getElementById("toastMsg");
+      m.textContent = msg;
       t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2800);
+      setTimeout(() => t.classList.remove("show"), 2600);
     }
 
     const termLog = document.getElementById("termLog");
 
-    // 1. Tombol Dump Diagnostik
+    function renderSkeleton() {
+      termLog.innerHTML = `
+        <div class="skeleton-wrap">
+          <div class="skeleton-line" style="width: 85%;"></div>
+          <div class="skeleton-line" style="width: 60%;"></div>
+          <div class="skeleton-line" style="width: 75%;"></div>
+          <div class="skeleton-line" style="width: 40%;"></div>
+        </div>
+      `;
+    }
+
+    // 1. Dump Diagnostik
     document.getElementById("btnDiag").addEventListener("click", async () => {
-      showToast("Sedang menjalankan diagnosa sistem bersih...");
-      termLog.textContent = "🚀 Menjalankan diagnosa sistem... Mohon tunggu sejenak.";
+      showToast("Menjalankan diagnosa sistem...");
+      renderSkeleton();
       const res = await ksuExec("sh /data/adb/modules/playintegrityfix/diag.sh 2>&1");
       if (res.stdout) {
         termLog.textContent = res.stdout;
-        showToast("Diagnostik selesai! Tersimpan di Download.");
+        showToast("Diagnostik berhasil dimuat.");
       } else {
-        termLog.textContent = res.stderr || "Selesai. Buka /sdcard/Download/sahal_diagnostic.txt";
+        termLog.textContent = res.stderr || "Diagnostik selesai. Berkas disimpan di /sdcard/Download/sahal_diagnostic.txt";
       }
     });
 
-    // 2. Tombol Sync Fingerprint
+    // 2. Sinkronisasi Profil
     document.getElementById("btnSync").addEventListener("click", async () => {
-      showToast("Menyinkronkan fingerprint resmi...");
-      termLog.textContent = "🔄 Menjalankan Action Sync Fingerprint & Restart Google Play Services...";
+      showToast("Sinkronisasi profil dimulai...");
+      renderSkeleton();
       const res = await ksuExec("sh /data/adb/modules/playintegrityfix/action.sh 2>&1");
-      termLog.textContent = res.stdout || res.stderr || "Action selesai dijalankan.";
-      showToast("Fingerprint aktif & GMS di-restart [✓]");
+      termLog.textContent = res.stdout || res.stderr || "Sinkronisasi selesai.";
+      showToast("Profil aktif dan GMS dimuat ulang.");
     });
 
-    // 3. Tombol Bersihkan Cache
+    // 3. Bersihkan Cache
     document.getElementById("btnClearCache").addEventListener("click", async () => {
-      showToast("Membersihkan cache Play Store & GMS...");
+      showToast("Membersihkan cache layanan...");
       await ksuExec("rm -rf /data/data/com.google.android.gms/app_dg_cache/* /data/data/com.android.vending/cache/* && pkill -f com.google.android.gms && pkill -f com.android.vending");
-      showToast("Cache berhasil dibersihkan! [✓]");
-      termLog.textContent = "[✓] Cache Droidguard & Play Store berhasil dikosongkan secara bersih.";
+      termLog.textContent = "[Info] Cache DroidGuard dan Google Play Store berhasil dibersihkan.";
+      showToast("Cache berhasil dibersihkan.");
     });
 
-    // 4. Tombol Cek Update GitHub
+    // 4. Periksa Pembaruan
     document.getElementById("btnUpdate").addEventListener("click", async () => {
-      showToast("Memeriksa pembaruan di GitHub...");
+      showToast("Memeriksa repositori...");
       try {
         const res = await fetch("https://raw.githubusercontent.com/arbdevai/sahal-integrity-pro/main/update.json?t=" + Date.now());
         const data = await res.json();
-        if (data.versionCode > 120) {
-          termLog.textContent = `🎉 VERSI BARU TERSEDIA!\nVersi: ${data.version} (Code: ${data.versionCode})\nURL: ${data.zipUrl}\n\nTekan tombol Action di Magisk untuk auto-update!`;
-          showToast("Update baru tersedia di GitHub! (" + data.version + ")");
+        if (data.versionCode > 121) {
+          termLog.textContent = `Pembaruan Tersedia:\nVersi: ${data.version} (Kode: ${data.versionCode})\nURL: ${data.zipUrl}\n\nGunakan tombol Action di Magisk untuk mengunduh versi terbaru.`;
+          showToast("Versi baru tersedia di GitHub.");
         } else {
-          termLog.textContent = `[✓] Modul Sahal Integrity Pro Anda sudah versi paling mutakhir (${data.version}).`;
-          showToast("Modul Anda sudah versi terbaru.");
+          termLog.textContent = `[Info] Versi terpasang (${data.version}) merupakan versi stabil terbaru.`;
+          showToast("Versi modul sudah mutakhir.");
         }
       } catch (e) {
-        termLog.textContent = "Gagal menghubungi GitHub: Periksa koneksi internet Anda.";
-        showToast("Gagal memeriksa update.");
+        termLog.textContent = "[Error] Gagal mengakses data pembaruan. Periksa koneksi internet.";
+        showToast("Gagal memeriksa pembaruan.");
       }
     });
 
@@ -497,19 +641,19 @@
     document.getElementById("btnCopyReport").addEventListener("click", () => {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(termLog.textContent);
-        showToast("Laporan berhasil disalin ke clipboard!");
+        showToast("Teks disalin ke clipboard.");
       }
     });
 
-    // 6. Link GitHub
+    // 6. Tautan GitHub
     document.getElementById("linkGh").addEventListener("click", () => {
       ksuExec("am start -a android.intent.action.VIEW -d 'https://github.com/arbdevai/sahal-integrity-pro'");
     });
 
-    // Auto-load live status saat halaman pertama kali dibuka
+    // Auto-load saat halaman dibuka
     window.addEventListener("DOMContentLoaded", async () => {
       const res = await ksuExec("cat /sdcard/Download/sahal_diagnostic.txt 2>/dev/null || cat /data/adb/sahal_pro/diag.log 2>/dev/null");
-      if (res.stdout) {
+      if (res.stdout && res.stdout.trim().length > 0) {
         termLog.textContent = res.stdout;
       }
     });
