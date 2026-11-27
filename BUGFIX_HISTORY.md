@@ -61,4 +61,11 @@ Dokumen ini mencatat seluruh investigasi teknis berbasis data, akar masalah, dan
 ## 7. Bug #7: `libcertgen.so` Dicari di Path yang Salah
 * **Gejala:** Logcat `NativeCertGen: failed to load libcertgen.so` → `dlopen failed: not found`.
 * **Akar Masalah:** TEESimulator cari `libcertgen.so` di `$MODDIR/libcertgen.so` tapi file ada di `$MODDIR/lib/arm64-v8a/libcertgen.so`.
-* **Solusi (service.sh):** Buat symlink di dua lokasi: `$MODDIR/libcertgen.so` dan `/data/adb/tricky_store/libcertgen.so`.
+* **Solusi (service.sh):** Buat symlink di dua lokasi: `$MODDIR/libcertgen.so` dan `/data/adb/tricky_store/libcertgen.so` (serta `/data/adb/modules/tricky_store/libcertgen.so`).
+
+---
+
+## 8. Bug #8: Variabel Lingkungan Android (BOOTCLASSPATH, ANDROID_DATA) Hilang saat `app_process` Dieksekusi
+* **Gejala:** `app_process` crash fatal dengan signal 6 (SIGABRT): `Check failed: !location.empty() BOOTCLASSPATH and DEX2OATBOOTCLASSPATH must not be empty`. TEESimulator langsung mati seketika setelah dipanggil.
+* **Akar Masalah:** Saat dipanggil dari lingkungan non-Android shell (misalnya chroot, subshell tanpa full zygote environment), variabel lingkungan Android seperti `BOOTCLASSPATH`, `DEX2OATBOOTCLASSPATH`, `ANDROID_ROOT`, `ANDROID_DATA`, dan `ANDROID_ART_ROOT` tidak terdefinisi.
+* **Solusi (`daemon`):** Otomatis mengekstrak `BOOTCLASSPATH` dan `DEX2OATBOOTCLASSPATH` dari lingkungan proses `zygote64` yang sedang berjalan, dengan fallback daftar pustaka ART bawaan Android 14 MediaTek MT6765G jika zygote belum siap. Menambahkan `cd "$MODDIR"` agar CWD sesuai saat memanggil `./inject`.

@@ -3,10 +3,12 @@
 Semua perubahan dan evolusi modul dicatat secara sistematis di sini.
 
 ## [v1.2.3-blossom] - 2026-11-27
-### Fixed (Critical - 3 Bug TEESimulator Injection)
+### Fixed (Critical - 4 Bug TEESimulator Injection & Environment)
 - **Bug #5 Fix - daemon missing MODDIR arg:** Skrip `daemon` tidak meneruskan `$MODDIR` sebagai argumen terakhir ke `org.matrix.TEESimulator.App`. Akibatnya `App.main()` tidak tahu di mana binary `inject` berada, injection selalu gagal dengan **exit code 127** (command not found).
 - **Bug #6 Fix - inject symlink tidak dibuat otomatis:** Binary injector `lib/arm64-v8a/libinject.so` tidak pernah dibuat executable/symlink di root modul. `service.sh` kini membuat `$MODDIR/inject` → `lib/arm64-v8a/libinject.so` dan `chmod 755` sebelum daemon dijalankan.
-- **Bug #7 Fix - libcertgen.so path salah:** TEESimulator mencari `libcertgen.so` di `$MODDIR/libcertgen.so` (saat MODDIR dipass) dan `/data/adb/tricky_store/libcertgen.so` (fallback). `service.sh` kini membuat dua symlink ke `lib/arm64-v8a/libcertgen.so` di kedua lokasi, mengganti error `dlopen failed: library not found` dengan sukses load native cert generator.
+- **Bug #7 Fix - libcertgen.so path salah:** TEESimulator mencari `libcertgen.so` di `$MODDIR/libcertgen.so` (saat MODDIR dipass) dan `/data/adb/tricky_store/libcertgen.so` (fallback). `service.sh` kini membuat symlink ke `lib/arm64-v8a/libcertgen.so` di semua lokasi yang dibutuhkan (`$MODDIR/`, `/data/adb/tricky_store/`, dan `/data/adb/modules/tricky_store/`), mengganti error `dlopen failed: library not found` dengan sukses load native cert generator.
+- **Bug #8 Fix - Runtime abort BOOTCLASSPATH missing:** Mengatasi crash SIGABRT saat `app_process` dieksekusi dengan mendeteksi dan menginjeksi environment Android secara dinamis (`BOOTCLASSPATH`, `DEX2OATBOOTCLASSPATH`, `ANDROID_DATA`, `ANDROID_ROOT`) dari proses zygote64 aktif disertai fallback MediaTek MT6765G.
+- **Keybox Recovery & Base64 Fix:** Mengatasi rantai sertifikat pendek (`certs=3`) dengan deployment keybox ECDSA 4-sertifikat yang telah di-decode dari upstream fetcher.
 
 ## [v1.2.2-blossom] - 2026-11-27
 ### Fixed

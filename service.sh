@@ -66,6 +66,8 @@ ln -sf "$MODDIR/lib/arm64-v8a/libcertgen.so" "$MODDIR/libcertgen.so" 2>/dev/null
 # Juga symlink ke tricky_store untuk kompatibilitas fallback
 mkdir -p /data/adb/tricky_store 2>/dev/null
 ln -sf "$MODDIR/lib/arm64-v8a/libcertgen.so" /data/adb/tricky_store/libcertgen.so 2>/dev/null
+mkdir -p /data/adb/modules/tricky_store 2>/dev/null
+ln -sf "$MODDIR/lib/arm64-v8a/libcertgen.so" /data/adb/modules/tricky_store/libcertgen.so 2>/dev/null
 
 # ============================================================
 # Jalankan daemon Keystore/KeyMint TEE injection
