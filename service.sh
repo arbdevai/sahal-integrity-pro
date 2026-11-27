@@ -17,12 +17,13 @@ done
 "$RESETPROP" ro.build.type user
 "$RESETPROP" ro.build.tags release-keys
 
-# Terapkan spoofing dari pif.prop
+# Terapkan spoofing dari pif.prop menyeluruh ke semua partisi
 PIF_FILE="$MODDIR/pif.prop"
 [ -f "$PIF_FILE" ] || PIF_FILE="/data/adb/sahal_pro/pif.prop"
 
 ERR_STATUS=0
 if [ -f "$PIF_FILE" ]; then
+    ALL_PARTS="system product odm odm_dlkm vendor vendor_dlkm system_ext bootimage product_services"
     while IFS='=' read -r key val || [ -n "$key" ]; do
         case "$key" in
             \#*|"") continue ;;
@@ -30,20 +31,94 @@ if [ -f "$PIF_FILE" ]; then
         key=$(printf '%s' "$key" | tr -d ' \t\r\n')
         val=$(printf '%s' "$val" | tr -d '\r\n')
         case "$key" in
-            MANUFACTURER) "$RESETPROP" ro.product.manufacturer "$val" ;;
-            BRAND)        "$RESETPROP" ro.product.brand "$val" ;;
-            MODEL)        "$RESETPROP" ro.product.model "$val" ;;
-            PRODUCT)      "$RESETPROP" ro.product.name "$val" ;;
-            DEVICE)       "$RESETPROP" ro.product.device "$val" ;;
-            RELEASE)      "$RESETPROP" ro.build.version.release "$val" ;;
-            ID)           "$RESETPROP" ro.build.id "$val" ;;
-            INCREMENTAL)  "$RESETPROP" ro.build.version.incremental "$val" ;;
-            TYPE)         "$RESETPROP" ro.build.type "$val" ;;
-            TAGS)         "$RESETPROP" ro.build.tags "$val" ;;
-            SECURITY_PATCH) "$RESETPROP" ro.build.version.security_patch "$val" ;;
-            FINGERPRINT)  "$RESETPROP" ro.build.fingerprint "$val" ;;
+            MANUFACTURER)
+                "$RESETPROP" -n ro.product.manufacturer "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.product.${part}.manufacturer "$val"
+                done
+                ;;
+            BRAND)
+                "$RESETPROP" -n ro.product.brand "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.product.${part}.brand "$val"
+                done
+                ;;
+            MODEL)
+                "$RESETPROP" -n ro.product.model "$val"
+                "$RESETPROP" -n ro.product.marketname "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.product.${part}.model "$val"
+                    "$RESETPROP" -n ro.product.${part}.marketname "$val"
+                done
+                ;;
+            PRODUCT)
+                "$RESETPROP" -n ro.product.name "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.product.${part}.name "$val"
+                done
+                ;;
+            DEVICE)
+                "$RESETPROP" -n ro.product.device "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.product.${part}.device "$val"
+                done
+                ;;
+            RELEASE)
+                "$RESETPROP" -n ro.build.version.release "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.${part}.build.version.release "$val"
+                done
+                ;;
+            ID)
+                "$RESETPROP" -n ro.build.id "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.${part}.build.id "$val"
+                done
+                ;;
+            INCREMENTAL)
+                "$RESETPROP" -n ro.build.version.incremental "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.${part}.build.version.incremental "$val"
+                done
+                ;;
+            TYPE)
+                "$RESETPROP" -n ro.build.type "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.${part}.build.type "$val"
+                done
+                ;;
+            TAGS)
+                "$RESETPROP" -n ro.build.tags "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.${part}.build.tags "$val"
+                done
+                ;;
+            SECURITY_PATCH)
+                "$RESETPROP" -n ro.build.version.security_patch "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.${part}.build.version.security_patch "$val"
+                done
+                ;;
+            FINGERPRINT)
+                "$RESETPROP" -n ro.build.fingerprint "$val"
+                for part in $ALL_PARTS; do
+                    "$RESETPROP" -n ro.${part}.build.fingerprint "$val"
+                    "$RESETPROP" -n ro.product.${part}.build.fingerprint "$val"
+                    "$RESETPROP" -n ro.${part}.build.description "$val"
+                done
+                ;;
         esac
     done < "$PIF_FILE"
+
+    # Bersihkan sisa identitas Xiaomi / Redmi lama
+    "$RESETPROP" -n ro.build.flavor "sailfish-user"
+    "$RESETPROP" -n ro.build.product "sailfish"
+    "$RESETPROP" -n ro.product.cert "sailfish"
+    "$RESETPROP" -n ro.product.mod_device "sailfish"
+    for part in $ALL_PARTS; do
+        "$RESETPROP" -n ro.${part}.build.product "sailfish"
+        "$RESETPROP" -n ro.product.${part}.cert "sailfish"
+    done
 else
     ERR_STATUS=1
 fi
