@@ -3,7 +3,7 @@ SKIPUNZIP=1
 ui_print "**********************************************"
 ui_print "          SAHAL INTEGRITY PRO 🚀              "
 ui_print "    Custom All-in-One Play Integrity & TEE    "
-ui_print "    Version: v1.2.0-blossom (Anti-Hardcode)   "
+ui_print "    Version: v1.2.3-blossom (Anti-Hardcode)   "
 ui_print "**********************************************"
 
 ui_print "- Mengekstrak berkas modul..."
@@ -14,6 +14,7 @@ chmod 755 "$MODPATH/daemon" 2>/dev/null
 chmod 755 "$MODPATH/bin/arm64-v8a/"* 2>/dev/null
 chmod 755 "$MODPATH"/*.sh 2>/dev/null
 chmod 644 "$MODPATH/lib/arm64-v8a/"* 2>/dev/null
+chmod 755 "$MODPATH/lib/arm64-v8a/libinject.so" 2>/dev/null
 chmod 644 "$MODPATH/zygisk/"* 2>/dev/null
 
 # Anti-Hardcode Path Resolver (Membuat symlink otomatis jika ID berbeda)
