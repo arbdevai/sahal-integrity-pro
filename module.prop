@@ -1,7 +1,7 @@
 id=playintegrityfix
 name=Sahal Integrity Pro 🚀
-version=v1.2.2-blossom
-versionCode=122
+version=v1.2.3-blossom
+versionCode=123
 author=Sahal & Antigravity
 description=🚀 Modul OP All-in-One Play Integrity & TEE Redmi 9C (Blossom MT6765). Fitur: Anti-Hardcode Path Resolver, System Notification Dialog, Play Protect Certified, & Zero-Lag.
 updateJson=https://raw.githubusercontent.com/arbdevai/sahal-integrity-pro/main/update.json

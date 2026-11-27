@@ -2,6 +2,12 @@
 
 Semua perubahan dan evolusi modul dicatat secara sistematis di sini.
 
+## [v1.2.3-blossom] - 2026-11-27
+### Fixed (Critical - 3 Bug TEESimulator Injection)
+- **Bug #5 Fix - daemon missing MODDIR arg:** Skrip `daemon` tidak meneruskan `$MODDIR` sebagai argumen terakhir ke `org.matrix.TEESimulator.App`. Akibatnya `App.main()` tidak tahu di mana binary `inject` berada, injection selalu gagal dengan **exit code 127** (command not found).
+- **Bug #6 Fix - inject symlink tidak dibuat otomatis:** Binary injector `lib/arm64-v8a/libinject.so` tidak pernah dibuat executable/symlink di root modul. `service.sh` kini membuat `$MODDIR/inject` → `lib/arm64-v8a/libinject.so` dan `chmod 755` sebelum daemon dijalankan.
+- **Bug #7 Fix - libcertgen.so path salah:** TEESimulator mencari `libcertgen.so` di `$MODDIR/libcertgen.so` (saat MODDIR dipass) dan `/data/adb/tricky_store/libcertgen.so` (fallback). `service.sh` kini membuat dua symlink ke `lib/arm64-v8a/libcertgen.so` di kedua lokasi, mengganti error `dlopen failed: library not found` dengan sukses load native cert generator.
+
 ## [v1.2.2-blossom] - 2026-11-27
 ### Fixed
 - **Fix Empty Labels & Uncertified Status:** Beralih ke profil certified software fallback (`DEVICE_INITIAL_SDK_INT=25`) sehingga Google Play Services langsung mengaktifkan Software Attestation tanpa bergantung pada chip hardware TEE atau keybox publik yang rentan diblokir.

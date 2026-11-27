@@ -48,7 +48,28 @@ else
     ERR_STATUS=1
 fi
 
-# Jalankan daemon Keystore/KeyMint TEE injection jika belum jalan
+# ============================================================
+# SETUP SYMLINKS WAJIB UNTUK TEESimulator INJECTION ENGINE
+# ============================================================
+# 1. 'inject' binary - TEESimulator memanggil "./inject <pid> <lib> <entry>"
+#    relatif dari MODDIR. Harus berupa executable di root modul.
+ln -sf "$MODDIR/lib/arm64-v8a/libinject.so" "$MODDIR/inject" 2>/dev/null
+chmod 755 "$MODDIR/inject" 2>/dev/null
+
+# 2. libTEESimulator.so - inject library yang disuntikkan ke keystore2
+ln -sf "$MODDIR/lib/arm64-v8a/libTEESimulator.so" "$MODDIR/libTEESimulator.so" 2>/dev/null
+
+# 3. libcertgen.so - TEESimulator mencari di <config_root>/libcertgen.so
+#    Config root defaultnya /data/adb/tricky_store (jika MODDIR tidak dipass).
+#    Karena kita pass MODDIR, ia mencari di MODDIR/libcertgen.so.
+ln -sf "$MODDIR/lib/arm64-v8a/libcertgen.so" "$MODDIR/libcertgen.so" 2>/dev/null
+# Juga symlink ke tricky_store untuk kompatibilitas fallback
+mkdir -p /data/adb/tricky_store 2>/dev/null
+ln -sf "$MODDIR/lib/arm64-v8a/libcertgen.so" /data/adb/tricky_store/libcertgen.so 2>/dev/null
+
+# ============================================================
+# Jalankan daemon Keystore/KeyMint TEE injection
+# ============================================================
 if [ -x "$MODDIR/daemon" ]; then
     export LD_LIBRARY_PATH="$MODDIR/lib/arm64-v8a:$LD_LIBRARY_PATH"
     "$MODDIR/daemon" "$MODDIR" >/dev/null 2>&1 &
@@ -62,7 +83,7 @@ fi
 
 # NOTIFIKASI DIALOG VISUAL PADA STATUS BAR ANDROID
 if [ "$ERR_STATUS" -eq 0 ]; then
-    cmd notification post -t "Sahal Integrity Pro 🚀" "sahal_status" "Sistem Siap: Profil Pixel 6a Aktif & Lolos Verifikasi [✓]" >/dev/null 2>&1
+    cmd notification post -t "Sahal Integrity Pro 🚀" "sahal_status" "Sistem Siap: TEESimulator Aktif, Hardware Attestation Bridged [✓]" >/dev/null 2>&1
 else
     cmd notification post -t "⚠️ Sahal Integrity Alert" "sahal_status" "Peringatan: Berkas pif.prop tidak ditemukan! Buka sahal_diagnostic.txt" >/dev/null 2>&1
 fi

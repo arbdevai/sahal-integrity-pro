@@ -41,3 +41,24 @@ Dokumen ini mencatat seluruh investigasi teknis berbasis data, akar masalah, dan
   Modul seperti AlwaysStrong menjalankan skrip `aswatcher` dan `logcat_cleanup.sh` di latar belakang dalam loop tak terhingga (`while true; do logcat ...; done`). Hal ini membebani arsitektur 8-core hemat daya Cortex-A53 pada chipset MediaTek Helio G35 (MT6765G).
 * **Solusi Permanen (Zero-Lag Fix):**
   Menghapus total daemon watcher loop. Modul `sahal-integrity-pro` murni berbasis **One-Shot Execution** saat boot dan **On-Demand Action Trigger** saat pengguna menekan tombol Action. Beban CPU saat idle adalah 0.0%.
+
+---
+
+## 5. Bug #5: `daemon` Tidak Meneruskan `$MODDIR` ke TEESimulator App
+* **Gejala:** Logcat `Injection process failed with exit code 127`. TEESimulator launch tapi langsung mati.
+* **Akar Masalah:** `org.matrix.TEESimulator.App.main()` butuh MODDIR sebagai arg untuk menemukan binary `inject`. Skrip `daemon` lama tidak meneruskan `"$MODDIR"` sebagai argumen terakhir, sehingga `App.main()` memanggil `./inject` yang tidak ada.
+* **Solusi:** Tambah `"$MODDIR"` sebagai argumen terakhir di `exec app_process ... App "$MODDIR"`.
+
+---
+
+## 6. Bug #6: Symlink `inject` Tidak Dibuat Otomatis Saat Boot
+* **Gejala:** Injection tetap gagal bahkan setelah Bug #5 di-fix.
+* **Akar Masalah:** Binary injector tersimpan di `lib/arm64-v8a/libinject.so` tapi TEESimulator memanggil `./inject` (tanpa ekstensi). Tidak ada yang membuat symlink ini sebelum daemon dijalankan.
+* **Solusi (service.sh):** `ln -sf "$MODDIR/lib/arm64-v8a/libinject.so" "$MODDIR/inject" && chmod 755 "$MODDIR/inject"`.
+
+---
+
+## 7. Bug #7: `libcertgen.so` Dicari di Path yang Salah
+* **Gejala:** Logcat `NativeCertGen: failed to load libcertgen.so` → `dlopen failed: not found`.
+* **Akar Masalah:** TEESimulator cari `libcertgen.so` di `$MODDIR/libcertgen.so` tapi file ada di `$MODDIR/lib/arm64-v8a/libcertgen.so`.
+* **Solusi (service.sh):** Buat symlink di dua lokasi: `$MODDIR/libcertgen.so` dan `/data/adb/tricky_store/libcertgen.so`.
