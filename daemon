@@ -1,8 +1,9 @@
 #!/system/bin/sh
 # Sahal Integrity Pro - TEESimulator daemon launcher.
-# Loads tee_classes.dex (renamed to avoid conflict with PIF zygisk classes.dex).
-# CRITICAL: passes $MODDIR as the final argument so App.main() knows
-# where to find the 'inject' binary and native .so libraries.
+# CRITICAL:
+#  1. cd ke MODDIR agar './inject' dan './libTEESimulator.so' ditemukan via CWD
+#     (TEESimulator memanggil 'exec ./inject <pid> <lib> <entry>' sebagai shell command)
+#  2. Pass $MODDIR sebagai argumen terakhir ke App.main() agar config ditemukan
 
 MODDIR=$1
 
@@ -14,6 +15,9 @@ else
     echo "Error: tee_classes.dex / service.apk not found in $MODDIR" >&2
     exit 1
 fi
+
+# cd ke MODDIR agar runtime menemukan './inject' dan './libTEESimulator.so'
+cd "$MODDIR" || exit 1
 
 exec /system/bin/app_process \
     -Djava.class.path="$CLASSPATH" \
